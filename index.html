@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL Drinks | Coquetelaria & Chopp para Eventos</title>
+    <!-- CSS / Fontes / Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIÁVEIS DE ESTILO --- */
+        :root {
+            --primary-color: #d4af37; /* Dourado Premium */
+            --primary-hover: #b89528;
+            --bg-color: #0d0d0d;
+            --card-bg: #1a1a1a;
+            --text-color: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        /* --- RESET BÁSICO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- CABEÇALHO & NAVEGAÇÃO --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- HERO SECTION (DESTAQUE) --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* --- SEÇÕES GERAIS --- */
+        section {
+            padding: 5rem 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* --- SOBRE NÓS --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- CARDÁPIO / GALERIA --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 1.5rem;
+        }
+
+        .card-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .card-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- LOCALIZAÇÃO & CONTATO --- */
+        .contact-container {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .contact-info div {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* --- FLOATING WHATSAPP BUTTON --- */
+        .float-whatsapp {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .float-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #050505;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDADE (CELULAR) --- */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none; /* Simplificado para brevidade; idealmente um menu hambúrguer */
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="logo">DL <span>DRINKS</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- BANNER PRINCIPAL (HERO) -->
+    <section id="home" class="hero">
+        <h1>Sabor e Elegância no Seu Evento</h1>
+        <p>Coquetelaria de alta classe e chopp trincando de gelado para festas, casamentos e eventos em Itapipoca e Região.</p>
+        <a href="https://wa.me/5588981815546?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20para%20meu%20evento." target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Solicitar Orçamento
+        </a>
+    </section>
+
+    <!-- SOBRE A EMPRESA -->
+    <section id="sobre">
+        <div class="section-title">
+            <h2>Sobre a DL Drinks</h2>
+            <p>Sua festa merece a melhor experiência em bebidas</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>A <strong>DL Drinks</strong> é referência em serviços de bar de alta qualidade. Levamos para o seu evento uma estrutura completa com bartenders qualificados, insumos de primeira linha e o Chopp mais gelado da região.</p>
+                <p>Atendemos com excelência na cidade de <strong>Itapipoca e toda a região vizinha</strong>. Seja para aniversários, casamentos, formaturas ou eventos corporativos, garantimos um atendimento inesquecível para você e seus convidados.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80" alt="Bartender preparando drink">
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO / DESTAQUES -->
+    <section id="cardapio">
+        <div class="section-title">
+            <h2>Nossas Especialidades</h2>
+            <p>Confira algumas das opções que levamos até você</p>
+        </div>
+        <div class="menu-grid">
+            
+            <!-- CARD 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80" alt="Coquetéis Tropicais" class="card-img">
+                <div class="card-info">
+                    <h3>Coquetéis Tropicais</h3>
+                    <p>Drinks clássicos e autorais com frutas frescas, alcoólicos e sem álcool.</p>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="card">
+                <!-- Imagem profissional de Caneca de Chopp -->
+                <img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=600&q=80" alt="Canecas de Chopp Trincando" class="card-img">
+                <div class="card-info">
+                    <h3>Chopp Estupidamente Gelado</h3>
+                    <p>Estrutura completa de choppeira com canecas trincando de geladas para seu evento.</p>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" alt="Gin Tônica Premium" class="card-img">
+                <div class="card-info">
+                    <h3>Drink Station de Gin</h3>
+                    <p>Combinações exclusivas de Gin Tônica com especiarias e xaropes artesanais.</p>
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=80" alt="Caipirinhas & Caipiroskas" class="card-img">
+                <div class="card-info">
+                    <h3>Caipirinhas & Caipiroskas</h3>
+                    <p>O clássico brasileiro preparado com marcas renomadas e mix de frutas variadas.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+        <div class="section-title">
+            <h2>Fale Conosco</h2>
+            <p>Garanta a DL Drinks no seu próximo evento</p>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div>
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Atendimento</h4>
+                        <p>Itapipoca e Região (Ceará)</p>
+                    </div>
+                </div>
+                <div>
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h4>WhatsApp / Telefone</h4>
+                        <p>(88) 98181-5546</p>
+                    </div>
+                </div>
+                <div>
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <h4>Instagram</h4>
+                        <p>@dldrinks2000</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Pronto para comemorar?</h3>
+                <p style="margin-bottom: 2rem; color: var(--text-muted);">Clique abaixo para chamar a gente no WhatsApp e montar um pacote personalizado!</p>
+                
+                <a href="https://wa.me/5588981815546?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es." target="_blank" class="btn btn-whatsapp" style="justify-content: center;">
+                    <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                </a>
+                
+                <br><br>
+                
+                <a href="https://instagram.com/dldrinks2000" target="_blank" class="btn" style="border: 1px solid var(--primary-color); color: var(--primary-color);">
+                    <i class="fab fa-instagram"></i> Siga no Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5588981815546?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento." class="float-whatsapp" target="_blank" title="Fale pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>&copy; 2026 DL Drinks - Todos os direitos reservados.</p>
+        <p>Atendendo Itapipoca e Região com o melhor da coquetelaria e chopp.</p>
+    </footer>
+
+</body>
+</html>
